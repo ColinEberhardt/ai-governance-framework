@@ -2,13 +2,13 @@
 <div class="row mb-4">
     <div class="col-12">
         <div class="card border-0 bg-light">
-            <div class="card-body" id="filterPanel">
+            <div class="card-body" id="filterPanel" role="button" tabindex="0" aria-expanded="false" aria-controls="filterContent">
                 <!-- Collapsed header with toggle button -->
                 <div class="d-flex justify-content-between align-items-center mb-3" id="filterHeader">
                     <h5 class="mb-0 fw-bold">
                         <i class="bi bi-funnel me-2"></i>Search & Filter
                     </h5>
-                    <button type="button" class="btn btn-link p-0 filter-toggle-btn collapsed" id="filterToggle">
+                    <button type="button" class="btn btn-link p-0 filter-toggle-btn collapsed" id="filterToggle" aria-label="Toggle search and filter options">
                         <i class="bi bi-chevron-down fs-5"></i>
                     </button>
                 </div>
@@ -274,11 +274,45 @@ document.addEventListener('DOMContentLoaded', function() {
             filterContent.style.display = 'block';
             filterToggle.classList.remove('collapsed');
             filterToggle.innerHTML = '<i class="bi bi-chevron-up fs-5"></i>';
+            filterPanel.setAttribute('aria-expanded', 'true');
         } else {
             // Collapse
             filterContent.style.display = 'none';
             filterToggle.classList.add('collapsed');
             filterToggle.innerHTML = '<i class="bi bi-chevron-down fs-5"></i>';
+            filterPanel.setAttribute('aria-expanded', 'false');
+        }
+    });
+    
+    // Make the entire filter panel clickable
+    const filterPanel = document.getElementById('filterPanel');
+    filterPanel.addEventListener('click', function(e) {
+        // Don't trigger if the click was on interactive elements
+        if (e.target.closest('#filterToggle') || 
+            e.target.closest('input') || 
+            e.target.closest('select') || 
+            e.target.closest('button') ||
+            e.target.closest('label[for]')) {
+            return;
+        }
+        
+        // Trigger the same logic as the toggle button
+        filterToggle.click();
+    });
+    
+    // Add keyboard support for the filter panel
+    filterPanel.addEventListener('keydown', function(e) {
+        // Don't trigger on interactive elements
+        if (e.target.closest('input') || 
+            e.target.closest('select') || 
+            e.target.closest('button')) {
+            return;
+        }
+        
+        // Trigger on Enter or Space key
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            filterToggle.click();
         }
     });
     
