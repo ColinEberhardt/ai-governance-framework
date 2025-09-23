@@ -133,13 +133,13 @@ a.text-decoration-none:hover .card-hover {
     transform: rotate(180deg);
 }
 
-/* Make the entire filter header clickable */
-#filterHeader {
+/* Make the entire filter panel clickable */
+#filterPanel {
     cursor: pointer;
     transition: background-color 0.2s ease-in-out;
 }
 
-#filterHeader:hover {
+#filterPanel:hover {
     background-color: rgba(0, 0, 0, 0.05);
     border-radius: 0.375rem;
 }
